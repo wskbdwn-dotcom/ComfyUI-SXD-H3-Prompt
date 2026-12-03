@@ -44,11 +44,11 @@ git clone https://github.com/wskbdwn-dotcom/ComfyUI-SXD-H3-Prompt.git
 
 ComfyUI 工作流 JSON、任务队列和历史可能保存节点输入。把 Key 直接传给节点时，请控制工作流和历史的访问权限，避免分享包含 Key 的导出文件。通过 ComfyUI API 调用时，可在提交的该节点 `inputs.api_key` 中逐次提供 Key。节点写法参考 [godmt/comfyui-openai-llm](https://github.com/godmt/comfyui-openai-llm) 的 OpenAI 兼容接口与自定义请求头思路，失败回退逻辑由本插件实现。
 
-### API 双模式前处理（直接使用模型输出）
+### H3 提示词组装
 
-同一插件提供 **H3 · API双模式前处理（直出）**（`H3APIPrepareOnly`），不需要单独安装前处理插件，也不加载本地模型。连接方式：
+同一插件提供 **SXD · H3 提示词组装**（`SXDH3PromptAssemble`），不需要单独安装前处理插件，也不加载本地模型。连接方式：
 
-`原始提示词、帧数、图片 → H3APIPrepareOnly → SXDOpenAITextFallback → H3 视频生成`
+`原始提示词、帧数、图片 → SXDH3PromptAssemble → SXDOpenAITextFallback → H3 视频生成`
 
 - 前处理输出 `original_prompt` 接 API 的同名输入，`system_prompt` 接 API 的系统提示词；输出 `image_1` 至 `image_9` 依次接 API 的图片输入。API 的 `text` 直接接视频生成的 `prompt`。
 - `首尾帧` 模式按实际图片选择 T2VA/I2VA/L2VA/FL2VA；`全能参考（多图）` 模式接收 1–9 张图片，支持独立槽位及 `reference_batch`，空槽跳过并连续编号。参考模式忽略尾帧，暂不支持音频/视频参考。
@@ -57,7 +57,7 @@ ComfyUI 工作流 JSON、任务队列和历史可能保存节点输入。把 Key
 - API 返回正文直接交给 H3，不清理文件名、不整理段落、不补写对白或首尾声明、不更改编号。输出格式由系统模板约束。
 - 前处理的种子用于缓存和元数据；现有 API 节点不会将它作为远端采样 seed。请按原 API 节点说明设置缓存控制。
 - 全能参考扩写模式不会自动替换下游的视频生成节点；本次实际生成工作流仅完成首尾帧，人物参考生成留待后续。
-- 本节点沿用前处理独立包的内部类型 `H3APIPrepareOnly`，已有工作流无需改线。若装过 `ComfyUI-H3-API-Prepare`，更新统一插件时应在重启前将独立包移至 `custom_nodes` 以外，避免同名节点重复注册。
+- 节点内部类型为 `SXDH3PromptAssemble`，未注册旧的 `H3APIPrepareOnly` 别名。当前首尾帧工作流已同步改名；节点包含在统一插件包中。
 
 ### 避免重复安装
 

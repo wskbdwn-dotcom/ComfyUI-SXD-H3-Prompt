@@ -149,7 +149,7 @@ def _api_image(image, policy):
     return result
 
 
-class H3APIPrepareOnly:
+class SXDH3PromptAssemble:
     @classmethod
     def INPUT_TYPES(cls):
         required = {
@@ -173,7 +173,7 @@ class H3APIPrepareOnly:
         f'image_{i}' for i in range(1, 10))
     FUNCTION = 'assemble'
     CATEGORY = 'H3/API'
-    DESCRIPTION = '原双模式规则展开、图片压缩/连续编号。无模型加载、无网络调用。全能参考仅支持图片。'
+    DESCRIPTION = '根据首尾帧或全能参考模式，组装系统提示词、图片和视频参数，供 API 扩写使用。'
 
     def assemble(self, prompt, frame_count, seed=0, fps=24.0, mode=KEYFRAMES,
                  output_language='English', keyframe_rules=DEFAULTS['keyframe_rules'],

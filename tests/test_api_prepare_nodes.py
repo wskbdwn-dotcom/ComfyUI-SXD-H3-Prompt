@@ -14,7 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('api_prepare_under_test', ROOT/'api_prepare_nodes.py')
 nodes = importlib.util.module_from_spec(spec);spec.loader.exec_module(nodes)
-bridge = types.SimpleNamespace(H3APIPrepareOnly=nodes.H3APIPrepareOnly)
+bridge = types.SimpleNamespace(SXDH3PromptAssemble=nodes.SXDH3PromptAssemble)
 oracle = types.SimpleNamespace(re=__import__('re'),json=json,math=__import__('math'),io=io,base64=base64,
     DEFAULTS=nodes.DEFAULTS,KEYFRAMES=nodes.KEYFRAMES,REFERENCES=nodes.REFERENCES,_TOKEN=nodes._TOKEN)
 namespace=vars(oracle)
@@ -41,7 +41,7 @@ class BridgeTests(unittest.TestCase):
                     mode=nodes.KEYFRAMES, output_language='English',
                     keyframe_rules=nodes.DEFAULTS['keyframe_rules'], reference_rules=nodes.DEFAULTS['reference_rules'])
         args.update(kwargs)
-        return bridge.H3APIPrepareOnly().assemble(**args)
+        return bridge.SXDH3PromptAssemble().assemble(**args)
 
     def test_120_original_rule_parity_cases(self):
         count = 0

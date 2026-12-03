@@ -34,6 +34,6 @@ from .api_text_nodes import SXDOpenAITextFallback
 NODE_CLASS_MAPPINGS['SXDOpenAITextFallback'] = SXDOpenAITextFallback
 NODE_DISPLAY_NAME_MAPPINGS['SXDOpenAITextFallback'] = 'SXD · API 文本扩写（失败返回原文）'
 
-from .api_prepare_nodes import H3APIPrepareOnly
-NODE_CLASS_MAPPINGS['H3APIPrepareOnly'] = H3APIPrepareOnly
-NODE_DISPLAY_NAME_MAPPINGS['H3APIPrepareOnly'] = 'H3 · API双模式前处理（直出）'
+from .api_prepare_nodes import SXDH3PromptAssemble
+NODE_CLASS_MAPPINGS['SXDH3PromptAssemble'] = SXDH3PromptAssemble
+NODE_DISPLAY_NAME_MAPPINGS['SXDH3PromptAssemble'] = 'SXD · H3 提示词组装'
